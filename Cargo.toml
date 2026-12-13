@@ -1,0 +1,33 @@
+[package]
+name = "vodka-gyro-aim"
+version = "0.2.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "DualSense / DualShock 4 gyro aiming mod for GTA VI under VODKA / larp (mods folder DLL)"
+
+[lib]
+name = "GyroAim"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Devices_HumanInterfaceDevice",
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_IO",
+    "Win32_System_LibraryLoader",
+    "Win32_System_ProcessStatus",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_Input",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = 2
+panic = "abort"
