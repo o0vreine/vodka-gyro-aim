@@ -1,18 +1,19 @@
-# GyroAim for VODKA / larp
+# GyroAim for Vodka Continued / VODKA / larp
 
 Gyro aiming with a DualSense, DualSense Edge or DualShock 4 in GTA VI (Xbox Series build) running under
-VODKA or larp. A mod DLL: put `GyroAim.dll` in the `mods` folder beside `vodka.exe`.
+Vodka Continued, VODKA or larp. A mod DLL: put `GyroAim.dll` in the `mods` folder beside
+`vodka-continued.exe` (or `vodka.exe`).
 
 While you aim, turning the controller turns the camera. The right stick keeps working alongside it.
 
 ## How it works
 
 The mod reads the controller's motion sensors through its own HID handle (the runner keeps reading the
-controller as before) and, while you aim, sends the rotation as relative mouse movement. VODKA's native 1:1
+controller as before) and, while you aim, sends the rotation as relative mouse movement. The runner's native 1:1
 mouse look adds that to the game's camera, scaled by zoom, exactly as it does a real mouse. Nothing in the
 runner or the game is patched, so it survives runner updates.
 
-Requirements, all VODKA defaults: `bindings.ini` active with `NativeAim = 1`.
+Requirements, all defaults: `bindings.ini` active with `NativeAim = 1`.
 
 "Aiming" means L2 is held and, on game build 1.0.2.1, the game's own reticle state says you are aiming
 (so L2 as the brake in a car does nothing). On other builds it is L2 alone.
@@ -50,6 +51,11 @@ sensitivity does not change the gyro's.
 
 `GyroAim.log` beside the DLL says what the mod found: the controller, the game build, the first few times
 aiming switched the gyro on.
+
+## Tested with
+
+- Vodka Continued 1.1.0 Beta 2 and VODKA 0.6.1, DualSense over USB, game build 1.0.2.1, on one PC.
+- Bluetooth and DualShock 4 are implemented but not tested on real hardware.
 
 ## Known limits
 
